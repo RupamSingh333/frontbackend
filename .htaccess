@@ -1,0 +1,14 @@
+# Apache Rewrite Rules for Dynamic Routing
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent directory browsing
+    Options -Indexes
+
+    # Exclude physical files and directories from rewrite rules
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Send all other requests to index.php front controller
+    RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
